@@ -8,6 +8,6 @@ Publication changes attribution, residual private locations and installation pat
 
 发布适配只处理来源标注、残留私人位置与安装路径，不删减知识或案例正文。课程原文、私人笔记、身份映射、凭据、内部审计及测试答案不发布。已确认的中英文介绍图保留。
 
-The package uses its bundled knowledge and information voluntarily supplied by the user. It does not require the maintainer's private workspace or source courses. Local retrieval uses Python 3 standard libraries without an API; Markdown indexes provide a fallback. Historical test notes retain their original scope. Engineering checks and de-identification are not clinical validation or a copyright license.
+The package uses its bundled knowledge and information voluntarily supplied by the user. It does not require the maintainer's private workspace or source courses. Local retrieval and the optional local Pattern Web generator (`scripts/pattern_web.py`) use Python 3 standard libraries without an API or external network requests; Markdown indexes and text summaries provide fallbacks. Historical test notes retain their original scope. Engineering checks and de-identification are not clinical validation or a copyright license.
 
-使用时依靠内置知识及使用者自愿提供的信息，不依赖维护者的私人工作区或课程文件。本地检索仅用 Python 3 标准库，不需要 API；也可按 Markdown 索引查阅。历史验证记录保留当时范围。工程检查与匿名处理不等于临床效果验证或版权授权。
+使用时依靠内置知识及使用者自愿提供的信息，不依赖维护者的私人工作区或课程文件。本地检索与可选的离线模式大网生成工具（`scripts/pattern_web.py`）仅用 Python 3 标准库，不需要 API 或外部网络请求；也可按 Markdown 索引或文字卡片查阅。历史验证记录保留当时范围。工程检查与匿名处理不等于临床效果验证或版权授权。

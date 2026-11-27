@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>自我认知模式大网 · 自观</title>
+<meta name="description" content="从真实自我认知咨询与日常观察中逐步长出的离线互动模式图谱：散点、反证、候选线、六层主线与核心信念。">
+<style>
+/*__STYLE__*/
+</style>
+</head>
+<body data-view="globe">
+<div id="stage"><canvas id="scene"></canvas></div>
+<div class="cosmos-glow"></div>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<!-- Top Navigation Instrument Bar -->
+<header class="topbar">
+  <div class="brand">
+    <div class="kicker"><span class="pulse-dot"></span>自观 · 自我认知模式大网 <span class="ver-badge" id="ver-badge">成长中</span></div>
+    <div class="brand-row">
+      <h1 id="brand-title">我的<em>模式之网</em></h1>
+      <p class="subline" id="subline">加载中…</p>
+    </div>
+  </div>
+
+  <nav class="view-switch" role="tablist" aria-label="视图切换">
+    <button class="vtab active" data-view-btn="globe" role="tab" aria-selected="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/></svg>
+      <span>3D 星图</span>
+    </button>
+    <button class="vtab" data-view-btn="matrix" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>
+      <span>六层矩阵</span>
+    </button>
+    <button class="vtab" data-view-btn="list" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>生长档案</span>
+    </button>
+  </nav>
+
+  <div class="controls" id="globe-controls">
+    <button class="chip" id="btn-rotate" aria-pressed="true" title="自动缓转">自转</button>
+    <button class="chip" id="btn-links" aria-pressed="true" title="显示跨线连接">跨线</button>
+    <button class="chip" id="btn-dots" aria-pressed="true" title="显示散点与反证">散点</button>
+    <button class="chip" id="btn-pairs" aria-pressed="false" title="显示远距离同性质弧光">同性质</button>
+    <button class="chip" id="btn-exit" aria-pressed="false" title="显示破局缝隙与新动作">缝隙·出口</button>
+    <button class="chip" id="btn-labels" aria-pressed="true" title="显示模式线名称">线名</button>
+    <button class="chip icon-chip" id="btn-reset" title="重置视角 (R)">归位</button>
+    <button class="chip small mobile-only" id="btn-rail">目录</button>
+    <button class="chip small" id="btn-help" title="怎么读这张网">怎么读</button>
+  </div>
+</header>
+
+<!-- Left Explorer Rail (3D mode) -->
+<aside class="rail" id="rail" aria-label="模式目录">
+  <div class="rail-top">
+    <div class="search">
+      <svg class="s-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="text" placeholder="全域搜索：信念、线、节点、散点、原话… (/)" aria-label="全域搜索" autocomplete="off">
+      <button class="s-clear" id="search-clear" hidden aria-label="清空搜索">✕</button>
+    </div>
+
+    <div class="domain-bar" id="domain-bar" aria-label="按场景筛选">
+      <button class="dpill active" data-domain="all">全部</button>
+      <button class="dpill" data-domain="自我">自我</button>
+      <button class="dpill" data-domain="工作">工作</button>
+      <button class="dpill" data-domain="关系">关系</button>
+      <button class="dpill" data-domain="家庭">家庭</button>
+      <button class="dpill" data-domain="亲子">亲子</button>
+    </div>
+
+    <div class="rail-tabs" id="rail-tabs">
+      <button class="rtab active" data-rtab="lines">主线 <b id="rt-lines-n">0</b></button>
+      <button class="rtab" data-rtab="dots">散点 <b id="rt-dots-n">0</b></button>
+      <button class="rtab" data-rtab="links">连接 <b id="rt-links-n">0</b></button>
+    </div>
+  </div>
+
+  <div class="list" id="list">
+    <section id="search-results" class="search-results" hidden>
+      <div class="sr-head">
+        <span id="search-count" aria-live="polite"></span>
+      </div>
+      <div id="search-list"></div>
+    </section>
+
+    <div class="rtab-pane active" data-rp="lines">
+      <h2>核心信念 · 网的中心</h2>
+      <div id="belief-list"></div>
+      <h2 id="line-list-head">模式线 · 完整路径</h2>
+      <div id="line-list"></div>
+    </div>
+
+    <div class="rtab-pane" data-rp="dots">
+      <h2>按状态高亮 3D 散点</h2>
+      <div class="dot-filter-grid" id="dot-filter-grid"></div>
+      <h2>散点与反证</h2>
+      <div id="dot-browse-list"></div>
+      <h2>候选线 · 尚未走完六层</h2>
+      <div id="cand-rail-list"></div>
+    </div>
+
+    <div class="rtab-pane" data-rp="links">
+      <h2>远距离同性质 · 时空对照</h2>
+      <div id="pair-rail-list"></div>
+      <h2>跨线连接 · 咬合关系</h2>
+      <div id="link-list"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- Bottom Active Filter / Walkthrough / Layer Dock -->
+<div class="bottom-dock" id="bottom-dock">
+  <div class="status-pill" id="status-pill" hidden>
+    <span id="status-pill-text"></span>
+    <button type="button" id="status-pill-clear" aria-label="清除筛选">清除 ✕</button>
+  </div>
+
+  <div class="walk-bar" id="walk-bar" hidden>
+    <button class="wbtn" id="walk-prev" title="上一层 (←)">←</button>
+    <div class="walk-steps" id="walk-steps"></div>
+    <button class="wbtn" id="walk-next" title="下一层 (→)">→</button>
+    <button class="wbtn play" id="walk-play" title="自动逐步巡游 6 层">▶ 巡游</button>
+  </div>
+
+  <div class="legend" id="legend">
+    <span class="hint">拖拽旋转 · 滚轮缩放 · 点节点查原话</span>
+    <span class="sep"></span>
+    <span class="ly-wrap" id="layer-legend"></span>
+  </div>
+</div>
+
+<!-- 2D Six-Layer Anatomy Matrix View -->
+<section class="matrixview" id="matrixview" aria-hidden="true">
+  <div class="mv-inner">
+    <header class="mv-head">
+      <div class="mv-title-group">
+        <div class="k">六层解剖矩阵 · 全景纵览</div>
+        <h2>从触发到核心信念的完整路径</h2>
+        <p class="mv-intro">横向读是一条模式线从具体触发一路走入核心信念的过程；纵向看是不同场景在同一层（例如「防御·人设」或「焦虑」）的对照。第一轮咨询通常先从散点长起，随着多轮对话反复印证，才会自然长出六层主线。</p>
+      </div>
+      <div class="mv-filters">
+        <div class="mf-group" id="mv-domain-filter">
+          <span class="mf-lbl">场景</span>
+          <button class="dpill active" data-md="all">全部</button>
+          <button class="dpill" data-md="自我">自我</button>
+          <button class="dpill" data-md="工作">工作</button>
+          <button class="dpill" data-md="关系">关系</button>
+          <button class="dpill" data-md="家庭">家庭</button>
+          <button class="dpill" data-md="亲子">亲子</button>
+        </div>
+        <div class="mf-group" id="mv-belief-filter">
+          <span class="mf-lbl">信念</span>
+          <button class="dpill active" data-mb="all">全部</button>
+        </div>
+        <div class="mf-group" id="mv-strength-filter">
+          <span class="mf-lbl">强度</span>
+          <button class="dpill active" data-ms="all">全部</button>
+          <button class="dpill" data-ms="深挖成线">深挖</button>
+          <button class="dpill" data-ms="初步成线">初步</button>
+          <button class="dpill" data-ms="待验证">待验证</button>
+        </div>
+      </div>
+    </header>
+    <div class="mv-grid-wrap">
+      <div class="mv-grid" id="mv-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Growth Archive / Dig List Explorer View -->
+<section class="listview" id="listview" aria-hidden="true">
+  <div class="lv-inner">
+    <header class="lv-head">
+      <div class="k">生长档案与待挖清单 · 自观</div>
+      <h2>每一轮聊出的散点、反证与待挖线索</h2>
+      <p class="lv-intro" id="lv-intro">这里记录每次咨询新增的轮次摘要、你已经做到过的反证、尚未走完六层的候选线、同类归并簇与待挖问题。点击任意条目中的「在 3D 看」，会在星图中直接点亮对应位置。</p>
+      <div class="lv-tabs" id="lv-tabs">
+        <button class="chip" data-tab="sessions">咨询轮次 · 0</button>
+        <button class="chip" data-tab="resources">反证 · 0</button>
+        <button class="chip" data-tab="candidates">候选线 · 0</button>
+        <button class="chip" data-tab="dig">待挖主题 · 0</button>
+        <button class="chip" data-tab="clusters">散点归并 · 0</button>
+        <button class="chip" data-tab="pairs">远距离同性质 · 0</button>
+        <button class="chip" data-tab="all">全部</button>
+      </div>
+    </header>
+    <div class="lv-body" id="lv-body"></div>
+  </div>
+</section>
+
+<!-- Right Evidence Detail Drawer -->
+<section class="panel" id="panel" aria-live="polite">
+  <div class="ph">
+    <div class="ph-nav">
+      <button class="p-back" id="p-back" hidden title="返回上一项">← 返回</button>
+      <div class="eyebrow" id="p-eyebrow"></div>
+      <div class="ph-actions">
+        <button class="p-loc" id="p-locate" hidden title="切到 3D 星图并聚焦此项">3D 定位</button>
+        <button class="close" id="p-close" aria-label="关闭">✕</button>
+      </div>
+    </div>
+    <h3 id="p-title"></h3>
+  </div>
+  <div class="body" id="p-body"></div>
+</section>
+
+<!-- Help / Reading Guide Overlay -->
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <button class="x" id="sheet-x" aria-label="关闭">✕</button>
+    <div class="k">怎么读这张网</div>
+    <h2>它不是诊断结论，是一张会随对话生长的图</h2>
+    <p>这张「自我认知模式大网」由你本人在自观咨询中的真实原话、具体事件和反证逐步长出来。第一轮往往只有几个散点和待挖问题，随着后续对话继续积累，反复出现的路径才会连成线。</p>
+    <div class="sheet-grid">
+      <div class="sg-card">
+        <h4>3D 星图 · 从散点到完整路径</h4>
+        <p>外圈是具体场景里的<b>触发</b>与<b>散点</b>；经过多轮印证的主线，会沿「触发 → 动作 → 台词 → 情绪身体 → 防御人设 → 焦虑」向中心暂定核心信念收敛。<b>绿色菱形</b>代表你已经做到过的反证，<b>金色菱形</b>代表待挖问题。</p>
+      </div>
+      <div class="sg-card">
+        <h4>六层矩阵 · 横纵一眼比对</h4>
+        <p>当积累出完整模式线后，切到顶部「六层矩阵」可把每条线的六层并排展开，按场景、信念或证据强度过滤；点击任意格查看原话，点「3D 定位」一键飞回星图。</p>
+      </div>
+      <div class="sg-card">
+        <h4>归属与边界 · 只保留真实证据</h4>
+        <p>每条记录都标明出自哪一轮对话、归属「本人体验」「本人解释」还是「他人评价」，不把单次事件硬概括成定论，也不为了好看强行编造核心信念。</p>
+      </div>
+      <div class="sg-card">
+        <h4>快捷操作</h4>
+        <p>按 <code>/</code> 全局搜索 · <code>←</code> / <code>→</code> 沿当前模式线逐层走完 6 层 · <code>R</code> 重置 3D 视角 · <code>1</code> / <code>2</code> / <code>3</code> 切换三大视图 · <code>Esc</code> 关闭面板。</p>
+      </div>
+    </div>
+    <div class="foot">证据与隐私边界：本网页完全离线单文件运行，零对外网络请求，仅保存在你本地。图中内容是个人自我探索的工作记录，不构成心理或临床诊断。更新日期：<span id="sheet-date">—</span>。</div>
+  </div>
+</div>
+
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/*__THREE__*/
+</script>
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>

@@ -42,6 +42,10 @@ It answers using the included knowledge and what you share. It asks for missing 
 
 For example, a conversation may start with why a child's performance feels like a judgment of your worth, then move to practical responsibilities. The entry point keeps the known facts and consults Boundaries or another relevant module without restarting the story or assuming that every personal difficulty has a family cause.
 
+### Personal "Self-Awareness Pattern Web" (Offline Interactive Map, Growing Across Sessions)
+
+At the natural end of a first calm session, Self Insight can optionally explain and generate a local, offline single-file interactive HTML map ("Self-Awareness Pattern Web" — zero external network requests, not a diagnosis). Session 1 starts honestly from real scatter notes, open questions and verified counterexamples without fabricating full six-layer lines; later sessions incrementally grow the same user's map with automatic JSON backups via the bundled Python 3 standard-library CLI (`scripts/pattern_web.py`), offering 3D globe, six-layer matrix and growth-archive views. Never pitched during acute safety risks, overload or meta-protests.
+
 ## Limits
 
 This supports reflection and conversation, not professional diagnosis or treatment. Acute safety risks take priority. Examples are not evidence that a user must have had a particular experience.

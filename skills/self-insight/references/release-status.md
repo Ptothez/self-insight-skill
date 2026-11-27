@@ -1,5 +1,13 @@
 # 当前版本与验证边界
 
+## 2026-11-27 自我认知方法升级与本地离线「自我认知模式大网」
+
+- **新增能力（本地离线模式大网）**：主入口新增 `references/pattern-web.md`、`scripts/pattern_web.py`（零依赖 Python 3 标准库 CLI：`init` / `update` / `validate` / `build`）及 `assets/pattern-web/` 离线单文件渲染引擎（零外部 HTTP 请求）。首轮自然收口后可向用户用平实语言说明并征求同意起网，原生支持从 0 条主线的真实散点、待挖问题与「已经做到的反证」起步；后续多轮按独立目录增量更新并自动备份历史 JSON；遇安全危机、过载或元抗议严禁提议。
+- **方法升级（自我认知五件套）**：在 `skills/self-insight-self-awareness/SKILL.md` 与 `references/dialogue.md` 中以「入口信号 → 优先顺序 → 默认动作 → 停止与留白边界 → 失败模式」重写关系希望分档、证据与自我命名、幻想→「应该」贴原话抽取与未完成边界三项高频方法。
+- **验证边界**：完成零隐私泄漏扫描、两轮稀疏成长态离线网页实测（0 报错、0 外部请求）、只读隔离环境下的双盲对照验证（3 组靶向失败用例 + 2 组红线安全与防套路 + 3 组独立留出场景，靶向与留出均由基线 fail 翻为新版 pass，红线零回归、零越界写工具调用）。上述测试为合成场景对照，不等于临床或真人长期疗效验证；不包含本地第三方表达依赖正文、私人原件或内部评测材料。
+
+This release adds an optional local, offline single-file "Self-Awareness Pattern Web" (`references/pattern-web.md`, `scripts/pattern_web.py`, `assets/pattern-web/`) that grows incrementally across sessions from real scatter notes, counterexamples and open questions without forcing premature full lines or external network calls, and upgrades three self-awareness dialogue methods (relationship expectation check, action readback with optional self-naming, and ideal-scene requirement check with explicit unfinished boundaries). Verification covers automated hygiene/privacy scans, two-round sparse browser rendering, and read-only double-blind A/B testing on targeted, redline and held-out synthetic scenarios; it is not clinical validation.
+
 ## 2026-11-06 原需求回归版
 
 - 一个主入口、九个子模块，共 601 个运行文件。知识仍是概念、关系、案例、反例四类原子：13,479 条，其中原有 477 条、补充 13,002 条；另外保留 42 条背景存档，不计入原子数量。原子条数不等于独立概念数，内部 records 文件名仅为存储接口。
