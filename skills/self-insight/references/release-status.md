@@ -1,12 +1,22 @@
 # 当前版本与验证边界
 
-## 2026-11-27 自我认知方法升级与本地离线「自我认知模式大网」
+## 2026-12-05 连麦咨询知识原子补充（自观迭代试验首轮）与 GitHub 同步
 
-- **新增能力（本地离线模式大网）**：主入口新增 `references/pattern-web.md`、`scripts/pattern_web.py`（零依赖 Python 3 标准库 CLI：`init` / `update` / `validate` / `build`）及 `assets/pattern-web/` 离线单文件渲染引擎（零外部 HTTP 请求）。首轮自然收口后可向用户用平实语言说明并征求同意起网，原生支持从 0 条主线的真实散点、待挖问题与「已经做到的反证」起步；后续多轮按独立目录增量更新并自动备份历史 JSON；遇安全危机、过载或元抗议严禁提议。
-- **方法升级（自我认知五件套）**：在 `skills/self-insight-self-awareness/SKILL.md` 与 `references/dialogue.md` 中以「入口信号 → 优先顺序 → 默认动作 → 停止与留白边界 → 失败模式」重写关系希望分档、证据与自我命名、幻想→「应该」贴原话抽取与未完成边界三项高频方法。
-- **验证边界**：完成零隐私泄漏扫描、两轮稀疏成长态离线网页实测（0 报错、0 外部请求）、只读隔离环境下的双盲对照验证（3 组靶向失败用例 + 2 组红线安全与防套路 + 3 组独立留出场景，靶向与留出均由基线 fail 翻为新版 pass，红线零回归、零越界写工具调用）。上述测试为合成场景对照，不等于临床或真人长期疗效验证；不包含本地第三方表达依赖正文、私人原件或内部评测材料。
+- **GitHub 公开仓已更新**：`Ptothez/self-insight-skill`（`32bc37d..46bbdd0`）。新增 9 条知识原子与 6 条关系边，来源为两段直播一对一连麦的脱敏整理版（来访者均为直播观众，非本工作区主人；Gate 4 零隐私扫描通过）；自我认知模块案例库案例 8 补「触发≠来源」适用条件。原子总数 13,479 → 13,488。
+- **迭代机制**：本轮由新 Skill「自观迭代」（`.claude/skills/自观迭代/`，本地，未公开）驱动：Gate 0 价值判断 → 分层判定 → 多 Agent 派发检查（Codex、DeepSeek headless、Gemini GUI 实跑；GLM headless 阻塞转 GUI 后停滞，未计入）→ 证据锚定博弈 → 主 Agent 定夺 → 两臂回测 → 盲评。机制文档见 `03-父母导师/03-产出区/家庭导师Skill工程/03-候选与验证/2026-12-05_自观迭代试验/`。
+- **验证边界**：Gate 1 卫生检查通过；Gate 2 两臂五场景（S1–S5）中候选臂在 S1/S2 实际检索并使用新原子，S3–S5 无差异（新原子存在但对话流未检索到，遗留风险）；红线零命中。Gate 3 盲评候选 3:2 胜出，无红线。隔离克隆验证通过（46bbdd0 检出后 search-knowledge.py 命中新原子）。AI 扮演来访者，不是真人疗效或临床验证。
+- **遗留**：S3–S5 的对话内检索未命中新方法原子；「清理三角关系」引用未命中待复核；GLM headless 入口阻塞未修。
 
-This release adds an optional local, offline single-file "Self-Awareness Pattern Web" (`references/pattern-web.md`, `scripts/pattern_web.py`, `assets/pattern-web/`) that grows incrementally across sessions from real scatter notes, counterexamples and open questions without forcing premature full lines or external network calls, and upgrades three self-awareness dialogue methods (relationship expectation check, action readback with optional self-naming, and ideal-scene requirement check with explicit unfinished boundaries). Verification covers automated hygiene/privacy scans, two-round sparse browser rendering, and read-only double-blind A/B testing on targeted, redline and held-out synthetic scenarios; it is not clinical validation.
+## 2026-11-27 本地 v2 迭代、专属「自我认知模式大网」融入与 GitHub 同步发布
+
+- **GitHub 公开仓已更新**：`Ptothez/self-insight-skill`（`227ee6b..32bc37d7a118ca8d05362206f5c525562c588dfa`），已完成 Gate 4 全仓零隐私／零本地 DBS 依赖扫描、隔离拉取校验（`pattern_web.py` 与 `search-knowledge.py` 均通过）。安装命令：`npx -y skills add Ptothez/self-insight-skill --skill '*'`。
+- **能力新增（专属模式大网）**：将离线单文件「自我认知模式大网」引擎（`assets/pattern-web/`）、零依赖增量工具（`scripts/pattern_web.py`，支持 `init` / `update` / `validate` / `build` 与自动历史备份）及收口门禁规范（`references/pattern-web.md`）融入 `自观` 入口与 `自观-自我认知` 模块。首轮自然收口后可向用户用平实语言说明并征求同意起网，不硬凑六层主线；后续轮次按独立用户目录增量生长；遇安全危机、过载或元抗议严禁提议。
+- **方法升级（五件套重写 M1/M2/M3）**：针对 2026-11-24 / 11-25 两轮试验中「3 行散文弱规则 + 过度防御导致未触发」的根因，在 `自观-自我认知/SKILL.md` 与 `references/dialogue.md` 中以「入口信号 → 优先顺序 → 默认动作 → 停止与留白边界 → 失败模式」重写关系希望分档（M1）、证据与自我命名（M2）及幻想→「应该」贴原话抽取与未完成边界（M3）。
+- **验证边界**：已完成 Gate 1 机械/隐私/CLI 自检（零私人信息进入运行时正本，两轮稀疏成长态 Chrome 实测 0 报错、0 外部请求）、Gate 2 靶向只读隔离双盲对照（S01/S04/S07 全部由基线 fail 翻为新版 pass，红线 S03/S06 零回归且未误推大网）与 Gate 3 独立留出抽测（H01/H05/H09 全部由基线 fail 翻为新版 pass）。所有评测均在禁用写工具的只读子代理完成，零越界写盘；尚未执行完整 15 场景留出盲测或真人临床疗效验证。基线备份与完整验证记录见私有工程目录 `2026-11-24_自观长期迭代机制/2026-11-27_v2迭代升级/`。
+
+## 2026-11-12 本地表达接入，不属于公开版本
+
+主入口与共用 dialogue-policy 已在本机引用独立安装的 DBS 说人话规则。本次没有把 DBS 正文复制进自观，也没有 push、tag、Release 或同步 GitHub；下方历史公开校验不能算作本地改动的发布验收。未来打包不得把 DBS 原文、派生规则包、运行 prompt／profile、私有评测或本地工作区配置带入公开仓库；公开适配和依赖说明须另行授权核对。本地官方依赖缺失时报告未审，不伪称执行。
 
 ## 2026-11-06 原需求回归版
 
@@ -56,5 +66,5 @@ The local full-2 library combines 13,044 expanded records with the original 477 
 - 正本为工作区 `.claude/skills/`，同名安装入口是桥接。九个子模块共用本入口的 dialogue-policy.md 与 note-review.md，不单独复制子目录交付。
 - 本次改动不继承旧版自测/真人答卷的效果结论；catalog 和各模块下的历史验收记录仅作历史证据。
 - 本版已完成 Level 1 结构校验、477原子关系检查及49项笔记回执机械回归；本机三层桥接检查无待更新。尚未完成本版真实主任务质量冒烟或留出盲测，不标 Level 2/3。按用户授权作为本机可用版交付，实际使用继续反馈。
-- 本版历史检查与快照留存于内部验证记录，未随包公开；不得声称查看过未提供的证据。
+- 本版结构与接入机械检查、快照和结论，见工作区 `03-父母导师/03-产出区/家庭导师Skill工程/03-候选与验证/2026-09-14_问询与笔记接入/REPORT.md`。没有私有工程目录时不得声称查看过这些证据。
 - 对话质量是否稳定提高尚需真实使用反馈；不自动启动下一轮模型测试。未完成的全库来源映射、个别知识争议与其他设备配置不因本版交付而视为通过。
