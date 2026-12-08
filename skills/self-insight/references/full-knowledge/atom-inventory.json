@@ -1,17 +1,17 @@
 {
   "schema": "self-insight-atom-inventory-v1",
   "unit": "knowledge_atom",
-  "total_atoms": 13494,
+  "total_atoms": 13496,
   "legacy_atoms": 477,
-  "expanded_atoms": 13017,
+  "expanded_atoms": 13019,
   "background_items": 42,
   "types": {
-    "concept": 11158,
+    "concept": 11160,
     "relation": 166,
     "case": 1960,
     "anti-pattern": 210
   },
-  "relationship_edges": 35837,
+  "relationship_edges": 35843,
   "counting": "Atom entries include concepts, relations, cases and counterexamples; context is excluded. Equivalent ideas in different source contexts are retained, not advertised as unique concepts.",
   "modules": [
     {
