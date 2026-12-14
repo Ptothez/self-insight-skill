@@ -2271,3 +2271,145 @@
     setView, selectNode, selectLine, selectBelief, selectDot, selectLink, selectCluster, selectPair, resetCamera
   };
 })();
+
+
+/* Local event exploration. User data is rendered with textContent only. */
+(() => {
+  const data = window.__NET__, dots = data.dots || [], lines = data.lines || [];
+  const byId = new Map(dots.map(d => [d.id,d]));
+  const events = data.events || [], eventFor = d => events.find(e=>e.dots.includes(d.id));
+  const words = s => new Set((String(s).toLowerCase().match(/[\u3400-\u9fff]{2,}|[a-z0-9]{2,}/g)||[])
+    .flatMap(t=>/^[a-z0-9]/.test(t)?[t]:Array.from({length:t.length-1},(_,i)=>t.slice(i,i+2)))
+    .filter(k=>!['今天','自己','一个','感觉','时候','但是','然后','觉得','没有','还是','就是','真的','什么','有点','一直','别人','怎么','已经','因为'].includes(k)));
+  const body = d=>[d.title,d.text,d.theme,d.quote,d.against,d.question].filter(Boolean).join(' ');
+  const index = dots.map(d=>[d,words(body(d))]);
+  const freq = new Map();
+  for (const [,set] of index) for(const k of set) freq.set(k,(freq.get(k)||0)+1);
+  const groups = ['催促 催他 提醒 磨蹭 拖拉 着急','拒绝 不愿 答应 界限','生气 愤怒 发火 烦躁','道歉 对不起 修复','报价 定价 售价','害怕 担心 焦虑','休息 疲惫 累了','工作 事业 项目','亲子 孩子 儿子 女儿','肯定 表扬 认可'].map(s=>s.split(' '));
+  function el(tag,txt,parent,cls=''){
+    const x=document.createElement(tag); x.className=cls; x.textContent=txt;parent.append(x);return x;
+  }
+  function btn(text,parent,fn,cls=''){
+    const b=el('button',text,parent,cls);b.type='button';b.onclick=fn;return b;
+  }
+  const box=el('dialog','',document.body,'journey');
+  box.setAttribute('aria-label','从今天出发');
+  box.addEventListener('keydown',e=>e.stopPropagation());
+  const head=el('div','',box,'jr-row');
+  el('h2','从今天出发',head);btn('返回星图 ×',head,()=>box.close());
+  el('div','写一件事，或选择过去的一条线。离线查找相似词和已有连接，是否相关由你判断。',box,'jr-muted');
+  const query=el('textarea','',box);query.placeholder='今天哪一刻，让你想多看一眼？';query.maxLength=3000;
+  const nav=el('div','',box,'jr-row'), line=el('select','',nav);
+  line.setAttribute('aria-label','从一条线出发');
+  el('option','选择一条模式线',line).value='';
+  for (const l of lines) el('option',l.name,line).value=l.id;
+  const out=el('div','',box), chosen=new Set(), votes=new Map(), notes=new Map();
+  let scene='', anchor='', base='', results=[], mode='', prompt='';
+  const key=id=>JSON.stringify([scene,anchor,base,id]);
+  function restoreReviews(){
+    const stored=eventFor(byId.get(anchor)||{})?.reviews || {};
+    for(const [id,review] of Object.entries(stored)){
+      if(!votes.has(key(id)) && review?.verdict){
+        votes.set(key(id),review.verdict);
+        notes.set(key(id),review.reason||'');
+      }
+    }
+  }
+  function open(){
+    if (!box.open) box.showModal();
+    if (!mode) render('找联系');
+  }
+  document.querySelector('#journey-open').onclick=open;
+  function find(id=''){
+    scene=query.value.trim();anchor=id;base=line.value;chosen.clear();
+    restoreReviews();
+    const l=lines.find(t=>t.id===base), start=byId.get(id);
+    const phrase=[scene,l?.name,l?.gist,start&&body(start)].filter(Boolean).join(' ');
+    const keys=words(phrase), expanded=new Set();
+    for(const g of groups) if(g.some(k=>phrase.includes(k))) for(const k of g)expanded.add(k);
+    const hits=new Map(), add=(d,score,why)=>{
+      if(!d || d.id===id || hits.has(d.id))return;
+      hits.set(d.id,{d,score,why});
+    };
+    for (const [d,set] of index) {
+      const overlap=[...keys].filter(k=>set.has(k)).sort((a,b)=>freq.get(a)-freq.get(b));
+      const related=[...expanded].filter(k=>body(d).includes(k));
+      const attached=base && (d.attach?.line===base || l?.exceptions?.some(t=>d.title && t.includes(d.title)));
+      const sameEvent=start && eventFor(start) && eventFor(start)===eventFor(d);
+      const score=overlap.reduce((s,k)=>s+1/Math.sqrt(freq.get(k)),0)+related.reduce((s,k)=>s+(['亲子','孩子','儿子','女儿'].includes(k)?.04:.42),0)+(attached?3:0);
+      if(score>.14 || (overlap.length && keys.size<3)) add(d,score,[sameEvent?'同一次经历':null,attached?'已挂在所选线上':null,overlap.length?'共同词 · '+overlap.slice(0,4).join('、'):null,related.length?'近义线索 · '+related.slice(0,3).join('、'):null].filter(Boolean).join(' / '));
+    }
+    const seeds=new Set([id,...[...hits.values()].sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.d.id)]);
+    for(const p of data.pairs||[])for(const [a,b] of [[p.a,p.b],[p.b,p.a]]){
+      if(seeds.has(a))add(byId.get(b),a===id?5:.65,'经「'+byId.get(a)?.title+'」的旧对照 · '+p.why);
+    }
+    results=[...hits.values()].sort((a,b)=>b.score-a.score);
+    render('找联系');
+  }
+  function card({d,why},parent){
+    const x=el('article','',parent,d.status==='resource'?'jr-good':'');
+    const evt=eventFor(d);
+    el('small',[evt?.date||d.event_date||'发生时间待核',evt?.title,d.theme,d.status==='resource'?'另一种做法':'',d.id].filter(Boolean).join(' · '),x);
+    el('h3',d.title,x);
+    el('div',d.text||'',x);
+    if(d.quote)el('blockquote',d.quote,x);
+    for(const t of [why,d.against,d.boundary,d.attribution,[d.source,d.lines].filter(Boolean).join(' ')])if(t)el('p',t,x,'jr-muted');
+    const actions=el('div','',x,'jr-row');
+    btn(chosen.has(d.id)?'移出对照':'加入对照',actions,()=>{if(chosen.has(d.id))chosen.delete(d.id);else chosen.add(d.id);render(mode,true)});
+    btn('从这点出发',actions,()=>{query.value='';line.value='';find(d.id)});
+    btn('在星图定位',actions,()=>{box.close();window.__netDebug.setView('globe');window.__netDebug.selectDot(d.id,true)});
+    if((scene||base||anchor)&&d.id!==anchor){
+      const select=el('select','',actions);select.setAttribute('aria-label','关系判断 '+d.id);
+      for(const label of ['待核对','有关联','只是表面像','没有关系'])el('option',label,select);
+      select.value=votes.get(key(d.id))||'待核对';
+      const note=el('input','',x); note.placeholder='哪里相像，哪里不同？可留空';note.value=notes.get(key(d.id))||'';
+      note.oninput=()=>notes.set(key(d.id),note.value);
+      select.onchange=()=>{votes.set(key(d.id),select.value);render(mode,true)};
+    }
+  }
+  function render(next,keep=false){
+    mode=next;out.replaceChildren();
+    const tabs=el('div','',out,'jr-row');
+    for (const t of ['找联系','放在一起看','看看这些年','我也曾经不同','全部散点','继续自观']){
+      btn(t+(t==='放在一起看'?' · '+chosen.size:''),tabs,()=>render(t),mode===t?'jr-active':'');
+    }
+    const current=[scene,lines.find(l=>l.id===base)?.name,byId.get(anchor)?.title].filter(Boolean).join(' · ');
+    if(current)el('h3',current,out);
+    const rejected=id=>['没有关系','只是表面像'].includes(votes.get(key(id)));
+    let rows=results.filter(x=>!rejected(x.d.id));
+    if(next==='继续自观'){
+      el('p','把下面这段发给能读取本人大网的自观。页面不会上传、自动保存或改变原档。关闭网页前请留存想保留的判断。',out);
+      const text=el('textarea','',out);text.style.height='240px';text.readOnly=true;
+      const take=dots.filter(d=>chosen.has(d.id)||votes.has(key(d.id))||notes.get(key(d.id)));
+      text.value=['请用自观对照本人的模式大网。先核对差异和反例，不替我归因，未经确认不写入。','这次想看：'+current,anchor?'起点 '+anchor:'',...take.map(d=>[d.id,d.title,votes.get(key(d.id))||'待核对',notes.get(key(d.id))].filter(Boolean).join(' · '))].join('\n');
+      btn('选中对话卡',out,()=>{text.focus();text.select()});return;
+    }
+    if(next==='找联系'){
+      if(!current){el('p','也可以从「全部散点」选一段经历开始。',out);return}
+      if(!rows.length)el('p','暂时没有可展示的联系。试试一个具体动作，也可以就停在这里。',out);
+      const other=rows.filter(x=>x.d.status==='resource').slice(0,2);
+      rows=[...new Set([...rows.slice(0,4),...other,...rows.slice(4,12)])];
+      if(rows.length){
+        const map=el('div','',out,'jr-path');
+        for(const {d} of rows.slice(0,6))btn((votes.get(key(d.id))==='有关联'?'━━ ':'┄┄ ')+d.title,map,()=>out.querySelectorAll('article')[rows.findIndex(x=>x.d===d)].scrollIntoView({block:'center'}),d.status==='resource'?'jr-resource':'');
+        el('p','虚线是待核对的联系，实线是你本次认可的联系。绿色标记另一种做法。同一事件可以有多个散点。',out,'jr-muted');
+        if(!other.length)el('p','这次未找到相近的反例，可去「我也曾经不同」自己挑选。',out);
+      }
+    } else if(next==='放在一起看'){
+      rows=dots.filter(d=>chosen.has(d.id)||d.id===anchor).map(d=>({d}));
+      el('p','那时我在意什么？这一次的条件有什么不同？哪些是我还不知道的？',out);
+    } else if(next==='看看这些年'){
+      rows=dots.map(d=>({d,date:eventFor(d)?.date||d.event_date||'',why:d.recorded_at?'记录于 '+d.recorded_at:'未标记录时间'}))
+        .sort((x,y)=>(x.date||'未知').localeCompare(y.date||'未知'));
+      el('p','按已核实的发生时间排列。资料文件日期不代替发生时间，未知的放在后面。已标时间 '+rows.filter(x=>x.date).length+' / '+dots.length,out);
+    } else rows=dots.filter(d=>next==='全部散点'||d.status==='resource').map(d=>({d}));
+    if(!rows.length && next!=='找联系')el('p','这里还没有记录。可在其他页签加入对照。',out);
+    if(next==='看看这些年' && !rows.some(x=>x.date))el('p','尚无可核实的日期。可以在继续自观时补记事件的发生时间。',out);
+    const grid=el('section','',out,'jr-cards');
+    rows.forEach(row=>card(row,grid));
+    if(!keep)box.scrollTop=0;
+  }
+  btn('看看有什么联系',nav,()=>find(),'jr-active');
+  query.oninput=line.onchange=()=>{out.replaceChildren();el('p','点击「看看有什么联系」刷新本次对照。',out)};
+  btn('清空本次',nav,()=>{query.value='';line.value='';votes.clear();notes.clear();find()});
+})();

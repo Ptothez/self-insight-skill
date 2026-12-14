@@ -155,6 +155,15 @@ def validate_data(data: dict) -> list[str]:
         if p.get("a") not in dot_ids or p.get("b") not in dot_ids:
             errors.append(f"pair #{idx + 1} 引用不存在的 dot: {p.get('a')} / {p.get('b')}")
 
+    linked = set()
+    for evt in data.get("events", []):
+        reg(evt.get("id"), "event")
+        if not evt.get("dots"):
+            errors.append("事件必须指向散点")
+        for ref in evt.get("dots",[]):
+            if ref not in dot_ids or ref in linked:
+                errors.append(f"事件散点缺失或重复归属 {ref}")
+            linked.add(ref)
     return errors
 
 
@@ -190,7 +199,7 @@ def build_html(target_dir: Path) -> Path:
     raw_json = data_path.read_text(encoding="utf-8").strip()
 
     # Prevent accidental </script> injection inside JSON strings
-    safe_json = raw_json.replace("</script>", "<\\/script>")
+    safe_json = raw_json.replace("<", "\\u003c")
     data_js = f"window.__NET__ = {safe_json};"
 
     html = (
@@ -256,7 +265,7 @@ def cmd_update(args):
                 meta[k] = v
 
     stats = {}
-    for key in ["beliefs", "ghosts", "lines", "links", "dots", "candidates", "clusters", "digList"]:
+    for key in ["beliefs", "ghosts", "lines", "links", "dots", "candidates", "clusters", "digList", "events"]:
         if key in patch:
             a, u = upsert_by_id(data.setdefault(key, []), patch[key])
             stats[key] = {"added": a, "updated": u}

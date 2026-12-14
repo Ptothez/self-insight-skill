@@ -35858,3 +35858,6 @@
 {"source": "s-jz20261210-c001:a016", "target": "s-jz20261210-c001:a014", "kind": "supports", "condition": "朋友持续攻击且不收尾时。", "reason": "解释不豁免责任给出判断原则；收回决定权给出行动出口，层间关系为「保护解除」。", "evidence": "knowledge_synthesis"}
 {"source": "s-jz20261210-c001:a007", "target": "s-jz20261210-c001:a006", "kind": "supports", "condition": "伤重者拒绝求助时。", "reason": "判断系统受损解释「越重伤越不求助」；假性疗愈解释「不求助时人在做什么」，一因一果。", "evidence": "knowledge_synthesis"}
 {"source": "s-jz20261210-c001:a011", "target": "s-jz20261210-c001:a013", "kind": "supports", "condition": "审视夫妻间的改造冲动时。", "reason": "心理学语言控制是改造伴侣的高级形式，管教错位是不敢管孩子却拼命管伴侣；同为关系中的改造冲动，一为语言一为角色。", "evidence": "knowledge_synthesis"}
+{"source": "s-lm20261204a-c001:a001", "target": "s-zx20261208-c001:a001", "kind": "complements", "condition": "本人观察到长期反复的家庭要求时", "reason": "个案展示多条信息可能如何叠加，需要核对本人的实际理解。", "evidence": "knowledge_synthesis"}
+{"source": "s-lm20261204a-c001:a002", "target": "s-lm20261204a-c001:a001", "kind": "complements", "condition": "讨论无声规则的来源时", "reason": "不得从当前习惯倒推未被本人记起的往事。", "evidence": "knowledge_synthesis"}
+{"source": "s-lm20261204b-c001:a002", "target": "s-zx20261208-c001:a008", "kind": "complements", "condition": "本人主动核对自己持续承担的协调职责时", "reason": "区分空间变化与责任是否改变。两者只供对照，不能推断个案处境相同。", "evidence": "knowledge_synthesis"}

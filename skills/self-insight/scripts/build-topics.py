@@ -1,11 +1,11 @@
 """build-topics.py — 从 full-knowledge 原子库生成主题索引 topics.json v1
 种子：高频 tags（频次≥15）+ 原子标题别名；按边度数选代表原子。
-增量：--append <records-file> 只处理指定来源文件，命中主题则更新计数。
+完整重建，包括早期知识。
 """
 import json, io, os, sys, collections
 
 FK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "references", "full-knowledge") if "__file__" in globals() else ".claude/skills/自观/references/full-knowledge"
-FK = os.environ.get("FK", ".claude/skills/自观/references/full-knowledge")
+FK = os.environ.get("FK", FK)
 
 FREQ_MIN = 15
 
@@ -17,7 +17,9 @@ def load_atoms(only_src=None):
         for l in io.open(os.path.join(FK, "records", f), encoding="utf-8"):
             l = l.strip()
             if l: atoms.append(json.loads(l))
-    return atoms
+    if not only_src:
+        atoms.extend(json.loads(l) for l in io.open(os.path.join(FK,"legacy-records.jsonl"),encoding="utf-8") if l.strip())
+    return [a for a in atoms if a.get("retrieval_scope")!="context"]
 
 def load_edges():
     edges = []
@@ -26,6 +28,7 @@ def load_edges():
         for l in io.open(p, encoding="utf-8"):
             l = l.strip()
             if l: edges.append(json.loads(l))
+    edges.extend(json.loads(l) for l in io.open(os.path.join(FK,"legacy-bridges.jsonl"),encoding="utf-8") if l.strip())
     return edges
 
 def build():
@@ -42,13 +45,13 @@ def build():
     topics = {}
     for a in atoms:
         hits = [t for t in a.get("tags", []) if t in hot_tags]
-        hits = hits[:3]
+
         for t in hits:
             topics.setdefault(t, []).append(a["id"])
     out = {"schema": "self-insight-topics-v1", "topics": {}}
     for name, ids in sorted(topics.items()):
         idset = set(ids)
-        core = sorted(idset, key=lambda x: degree.get(x, 0), reverse=True)[:15]
+        core = sorted(idset, key=lambda x: (degree.get(x, 0),x), reverse=True)[:15]
         conf = sum(1 for e in edges if e.get("kind") in ("conflict", "conditional_difference")
                    and e.get("source") in idset and e.get("target") in idset)
         mods = collections.Counter()
@@ -63,7 +66,7 @@ def build():
             "core_atom_ids": core,
             "atom_count": len(idset),
             "conflict_count": conf,
-            "updated_at": "2026-12-10",
+            "updated_at": "2026-12-14",
         }
     p = os.path.join(FK, "topics.json")
     json.dump(out, io.open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)

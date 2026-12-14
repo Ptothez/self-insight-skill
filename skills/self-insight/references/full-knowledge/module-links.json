@@ -13376,5 +13376,50 @@
     "evidence": "reviewed_knowledge_synthesis_not_source_fact",
     "scope": "within_module",
     "source_limits": []
+  },
+  {
+    "source_id": "s-jz20261210",
+    "from": "规则与行动",
+    "to": "内在能力",
+    "when": "反复承担后果仍未改变，需区分外部支持与替代责任时",
+    "not_when": "仅凭相似情境不推断动机或替用户决定关系。",
+    "atom_ids": [
+      "s-jz20261210-c001:a010"
+    ],
+    "evidence": "reviewed_knowledge_synthesis_not_source_fact",
+    "source_limits": [
+      "回查适用条件与个案限制"
+    ],
+    "scope": "cross_module"
+  },
+  {
+    "source_id": "s-jz20261210",
+    "from": "内在能力",
+    "to": "规则与行动",
+    "when": "需检查已有反馈是否伴随具体能力练习时",
+    "not_when": "仅凭相似情境不推断动机或替用户决定关系。",
+    "atom_ids": [
+      "s-jz20261210-c001:a009"
+    ],
+    "evidence": "reviewed_knowledge_synthesis_not_source_fact",
+    "source_limits": [
+      "回查适用条件与个案限制"
+    ],
+    "scope": "cross_module"
+  },
+  {
+    "source_id": "s-zx20261208",
+    "from": "界限",
+    "to": "自我认知",
+    "when": "当事人主动要求理解环境改变后依然重复的回应时",
+    "not_when": "仅凭相似情境不推断动机或替用户决定关系。",
+    "atom_ids": [
+      "s-zx20261208-c001:a008"
+    ],
+    "evidence": "reviewed_knowledge_synthesis_not_source_fact",
+    "source_limits": [
+      "回查适用条件与个案限制"
+    ],
+    "scope": "cross_module"
   }
 ]

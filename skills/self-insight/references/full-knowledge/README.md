@@ -8,9 +8,9 @@ The original nine-module knowledge, methods and cases remain intact. Additional 
 
 知识原子仍分为概念（含方法、条件与区分）、关系、案例、反例四类，不是单纯的概念定义。每条保留完整内容、来源、适用条件、限制及相关原子；案例保留已知事实和未知结果，关系保留方向与成立条件。原有五类知识文档与补充原子库一起服务九模块，不以摘要替代正文。
 
-当前共 13,479 条知识原子：原有 477 条，加全量补充 13,002 条。按类型为概念 11,144、关系 166、案例 1,960、反例 209；另有 42 条背景存档，不计入原子数量，仍保留且可显式查询。不同语境中的同类观点保持各自条件，不把条数宣传成互不重复的概念数。分类与模块统计见 `atom-inventory.json`。各模块可共享原子，模块计数不能相加作为全库数量。
+当前共 13,512 条知识原子：原有 477 条，加全量补充 13,035 条。按类型为概念 11,174、关系 166、案例 1,960、反例 212；另有 42 条背景存档，不计入原子数量，仍保留且可显式查询。不同语境中的同类观点保持各自条件，不把条数宣传成互不重复的概念数。分类与模块统计见 `atom-inventory.json`。各模块可共享原子，模块计数不能相加作为全库数量。
 
-The library contains 13,479 knowledge atoms: concepts (including methods and conditions), relations, cases and counterexamples. This includes 477 retained atoms and 13,002 expanded atoms. Another 42 context items remain available but are not counted as knowledge atoms. Atom entries are not a count of unique concepts; shared module membership is not additive. See `atom-inventory.json` for the breakdown.
+The library contains 13,512 knowledge atoms: concepts (including methods and conditions), relations, cases and counterexamples. This includes 477 retained atoms and 13,035 expanded atoms. Another 42 context items remain available but are not counted as knowledge atoms. Atom entries are not a count of unique concepts; shared module membership is not additive. See `atom-inventory.json` for the breakdown.
 
 `records/*.jsonl` 与 `legacy-records.jsonl` 是兼容既有检索的存储文件名，不是另一种知识产品，也不改变原子标准。关系网另含原子间的连接；连接数不冒充原子数。
 
@@ -57,3 +57,6 @@ Course claims are not clinical validation. Do not turn medication claims into pr
 公开包不包含课程原件、私人提取记录、API 凭据或真实文件路径。表达重合检查与匿名化降低发布风险，但不等于权利人的授权或法律保证。
 
 The distributable package excludes original transcripts, private audit records, credentials and private paths. De-identification and expression review are not a copyright license or a legal guarantee.
+
+
+使用 --consult 配合场景关键词。模块只加权，反例与邻居都是候选。--id 搭配 --related 同时展开入边和出边，incoming 保留实际方向。计数以 atom-inventory.json 为准。

@@ -1,16 +1,16 @@
 """scan-conflicts.py — 冲突扫描轮的机械部分
 用法：python scan-conflicts.py <新原子来源文件>（如 records/s-jz20261210.jsonl）
 输出：
-1. 邻居包（candidate card）：主题召回 → 规范类+情态词收窄 → 对子清单（供四家共同判定）
+1. 邻居包（candidate card）：逐条标签和标题近邻 → 语气仅辅助排序 → 对子清单（供四家共同判定）
 2. 机械检查：矛盾词对子、同条件反向、近似重复标题、孤立边、superseded 仍被引用、边界缺省
 只读，不改任何文件。
 """
 import json, io, os, sys, re, collections
 
-FK = os.environ.get("FK", ".claude/skills/自观/references/full-knowledge")
+FK = os.environ.get("FK", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "references", "full-knowledge"))
 MODAL_POS = ["必须", "应该", "要", "可以", "能够"]
 MODAL_NEG = ["不要", "不能", "不许", "绝不", "禁止", "不应", "不用", "无法", "不敢"]
-REVERSE_PAIRS = [("先", "后")]
+
 
 def load_jsonl(p):
     return [json.loads(l) for l in io.open(p, encoding="utf-8") if l.strip()]
@@ -21,56 +21,61 @@ def load_all_atoms():
     for f in sorted(os.listdir(rec_dir)):
         if f.endswith(".jsonl"):
             atoms += load_jsonl(os.path.join(rec_dir, f))
-    return atoms
+    return atoms + load_jsonl(os.path.join(FK, "legacy-records.jsonl"))
 
 def modal_words(text):
-    has_pos = [w for w in MODAL_POS if w in text]
+    affirmative = re.sub("不应该|不需要|" + "|".join(MODAL_NEG), "", text)
+    has_pos = [w for w in MODAL_POS if w in affirmative]
     has_neg = [w for w in MODAL_NEG if w in text]
     return has_pos, has_neg
 
 def main(src_file):
-    new_atoms = load_jsonl(os.path.join(FK, "records", src_file)) if not src_file.startswith("records/") else load_jsonl(os.path.join(FK, src_file))
+    path = src_file if os.path.isfile(src_file) else os.path.join(FK, "records", os.path.basename(src_file))
+    new_atoms = load_jsonl(path)
     all_atoms = load_all_atoms()
     edges = load_jsonl(os.path.join(FK, "relations.jsonl"))
-    topics = json.load(io.open(os.path.join(FK, "topics.json"), encoding="utf-8"))["topics"]
+    edges += load_jsonl(os.path.join(FK, "legacy-bridges.jsonl"))
 
-    # 1. 主题召回
-    cand = set()
-    for a in new_atoms:
-        for t in a.get("tags", []):
-            if t in topics:
-                cand.update(topics[t]["core_atom_ids"])
+    # Compare against old and same-batch peers. No batch-wide quota.
     new_ids = {a["id"] for a in new_atoms}
-    cand -= new_ids
-    cand_atoms = [a for a in all_atoms if a["id"] in cand]
-
-    # 2. 规范类+情态词收窄
-    norm_types = {"concept", "relation"}
-    narrowed = []
-    for a in cand_atoms:
-        if a["type"] not in norm_types: continue
-        pos, neg = modal_words(a.get("content", ""))
-        if pos or neg:
-            narrowed.append((a, pos, neg))
-
-    # 3. 对子清单（新原子 × 候选，情态词相反优先）
-    pairs = []
+    existing = {a["id"]:a for a in all_atoms if a["id"] not in new_ids and a.get("retrieval_scope")!="context"}
+    existing.update({a["id"]:a for a in new_atoms})
+    def grams(t):
+        return set(t[i:i+2] for i in range(len(t)-1))
+    terms = {k:grams(a["title"]) for k,a in existing.items()}
+    checks, pairs, coverage, cand = [], [], {}, set()
     for na in new_atoms:
-        npos, nneg = modal_words(na.get("content", ""))
-        for ca, pos, neg in narrowed:
-            if (nneg and pos) or (npos and neg):
-                pairs.append((na["id"], na["title"], ca["id"], ca["title"], "情态词相反"))
-    pairs = pairs[:100]
-
-    # 机械检查
-    checks = []
-    # 近似重复标题（共享 ≥60% 关键词）
-    def kw(t): return set(re.findall(r"[一-鿿]{2,}", t))
-    for na in new_atoms:
-        for ca, _, _ in narrowed:
-            a, b = kw(na["title"]), kw(ca["title"])
-            if a and b and len(a & b) / max(len(a | b), 1) >= 0.6:
-                checks.append(("近似重复标题", na["id"], ca["id"]))
+        key = na["id"]
+        tags = set(na.get("tags",[]))
+        pos, neg = modal_words(na["content"])
+        ranked = []
+        for cid,ca in existing.items():
+            if cid == key:
+                continue
+            common = tags.intersection(ca.get("tags",[]))
+            overlap = terms[key] & terms[cid]
+            if not common and not overlap:
+                continue
+            sim = len(overlap)/max(1,len(terms[key]|terms[cid]))
+            cp,cn = modal_words(ca["content"])
+            opposite = bool((pos and cn) or (neg and cp))
+            if sim >= .6 or na["title"]==ca["title"]:
+                checks.append(("近似重复标题", key, cid))
+            ranked.append((sim*8+len(common)+.35*opposite, cid, opposite, common))
+        chosen = sorted(ranked,reverse=True)
+        # Keep all sharing tags or substantial overlap, plus nearest title matches.
+        for ix,(score,cid,opp,common) in enumerate(chosen):
+            if ix>=8 and not common and score<2:
+                continue
+            cand.add(cid)
+            ca=existing[cid]
+            pairs.append((key,na["title"],cid,ca["title"],"情态词相反" if opp else "同主题或近邻"))
+            if common and not ca.get("limits"):
+                checks.append(("边界缺省候选",cid,key))
+        coverage[key] = sum(x[0]==key for x in pairs)
+        if not coverage[key]:
+            checks.append(("无近邻，须人工补查",key,""))
+    narrowed = [existing[k] for k in sorted(cand)]
     # 孤立边（新原子无 source 边）
     srcs = {e.get("source") for e in edges}
     for na in new_atoms:
@@ -79,17 +84,14 @@ def main(src_file):
     # superseded 仍被引用
     sup = {e.get("target") for e in edges if e.get("kind") == "superseded"}
     refs = {e.get("source") for e in edges}
-    for s in sup & refs:
+    for s in sorted(sup & refs):
         checks.append(("superseded 仍被引用", s, ""))
-    # 边界缺省候选（新原子给出例外，旧原子 limits 为空且同主题）
-    for na in new_atoms:
-        for ca, pos, neg in narrowed:
-            if not ca.get("limits") and any(t in ca.get("tags", []) for t in na.get("tags", [])):
-                checks.append(("边界缺省候选", ca["id"], f'对照新原子 {na["id"]}'))
-
+    def card(a):
+        return {k:a.get(k) for k in ("id","title","content","tags","type","conditions","limits","evidence","source_refs")}
     out = {
-        "new_atoms": [{"id": a["id"], "title": a["title"], "tags": a.get("tags", [])} for a in new_atoms],
-        "candidate_card": [{"id": a["id"], "title": a["title"], "pos": pos, "neg": neg} for a, pos, neg in narrowed[:100]],
+        "coverage":coverage,
+        "new_atoms":[card(a) for a in new_atoms],
+        "candidate_card":[card(a) for a in narrowed],
         "pairs": pairs,
         "mechanical_checks": checks,
         "stats": {"topic_recall": len(cand), "narrowed": len(narrowed), "pairs": len(pairs), "checks": len(checks)},
