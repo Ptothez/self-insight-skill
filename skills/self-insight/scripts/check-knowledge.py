@@ -52,4 +52,15 @@ for query,expected in [
     result = run("search-knowledge.py","--consult",query)
     actual = {r["id"] for r in result["matches"]} | {e["record"]["id"] for e in result["connected"]}
     check(set(expected)<=actual,query)
+# The case and its limiting example must be reachable in both directions.
+for left, right, query in [
+    ("s-b1715b2a5f22-c002:a008","s-90d7c5043e9d-c002:a009","检查作业 错误超过三道 额外练习"),
+    ("s-1c1f6a9ddf34-c002:a002","s-1c1f6a9ddf34-c002:a005","生日宴会 未被邀请"),
+]:
+    for source, target in [(left, right), (right, left)]:
+        result = run("search-knowledge.py", "--id", source, "--related")
+        check(target in {r["id"] for r in result["records"]}, source)
+    cards = run("search-knowledge.py", "--consult", query)
+    check(right in {e["record"]["id"] for e in cards["connected"]}
+          | {r["id"] for r in cards["matches"]}, query)
 print(json.dumps(dict(records=len(ids),checked_relations=len(edges),external_only=len(new),pairs=report)))

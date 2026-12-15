@@ -52,6 +52,8 @@ This supports reflection and conversation, not professional diagnosis or treatme
 
 Documentation is bilingual. Core methods and knowledge remain in Chinese, without abridged translations replacing them. Other-language conversation quality depends on the model and has not been separately tested.
 
-## Explore an event
+## Review existing patterns
 
-Compare past experiences, dates and counterexamples offline. Save selected observations before closing. Hand the comparison to a local agent for interpretation. The --consult option retrieves contextual links and possible counterexamples.
+Search your saved records offline. Select a node to see recorded links, sources and exceptions. The page does not save queries or add events. Confirm updates separately with the agent. The --consult option retrieves contextual links and counterexamples.
+
+[Maintenance](MAINTENANCE.md)

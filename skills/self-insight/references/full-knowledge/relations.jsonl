@@ -35861,3 +35861,5 @@
 {"source": "s-lm20261204a-c001:a001", "target": "s-zx20261208-c001:a001", "kind": "complements", "condition": "本人观察到长期反复的家庭要求时", "reason": "个案展示多条信息可能如何叠加，需要核对本人的实际理解。", "evidence": "knowledge_synthesis"}
 {"source": "s-lm20261204a-c001:a002", "target": "s-lm20261204a-c001:a001", "kind": "complements", "condition": "讨论无声规则的来源时", "reason": "不得从当前习惯倒推未被本人记起的往事。", "evidence": "knowledge_synthesis"}
 {"source": "s-lm20261204b-c001:a002", "target": "s-zx20261208-c001:a008", "kind": "complements", "condition": "本人主动核对自己持续承担的协调职责时", "reason": "区分空间变化与责任是否改变。两者只供对照，不能推断个案处境相同。", "evidence": "knowledge_synthesis"}
+{"source":"s-b1715b2a5f22-c002:a008","target":"s-90d7c5043e9d-c002:a009","kind":"contrasts","condition":"孩子会检查却跳过，讨论是否需要额外要求时","reason":"先看不检查时的实际错误和影响。个案加练与低损失时允许不查相互限定，均不能移植原例的数字。","evidence":"knowledge_synthesis"}
+{"source":"s-1c1f6a9ddf34-c002:a002","target":"s-1c1f6a9ddf34-c002:a005","kind":"complements","condition":"孩子已尝试后仍未解决，并主动愿意再想办法时","reason":"回看当时怎么试、哪里受阻，用旧清单修改办法。孩子只想被陪伴时停在陪伴。","evidence":"knowledge_synthesis"}
