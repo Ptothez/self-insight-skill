@@ -5,7 +5,8 @@
 <body>
 <header><button id="home" aria-label="回到全网"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor"><path d="M5 19 17 4 30 13 22 30Z M5 19 30 13M17 4 22 30"/><g fill="currentColor"><circle cx="5" cy="19" r="3"/><circle cx="17" cy="4" r="2"/><circle cx="30" cy="13" r="3"/><circle cx="22" cy="30" r="2"/></g></svg>自观 <span>我的模式之网</span></button><button id="library">全部记录　☰</button></header>
 <form id="find" role="search"><input id="q" autocomplete="off" maxlength="240" aria-label="搜索已有记录" placeholder="搜一件事、一句话，或两者的联系" spellcheck="false"><button type="button" id="reset" aria-label="清空搜索" hidden>×</button><button id="go" aria-label="搜索"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button></form>
-<main><section id="sky" aria-label="已有模式与记录"><canvas aria-hidden="true"></canvas><div id="nodes"></div><div id="caption"></div></section>
+<main><section id="sky" aria-label="已有模式与记录"><canvas aria-hidden="true"></canvas><div id="nodes"></div><div id="caption"></div><div id="motion" hidden><button id="spin" aria-pressed="false">Ⅱ 暂停转动</button><button id="origin" aria-label="回到初始角度" title="回到初始角度">↺</button></div></section>
 <aside hidden><nav><button id="back">← 返回</button><button id="close">回到全网　×</button></nav><article aria-live="polite"></article></aside></main>
 <footer><div id="examples"></div><small id="count"></small></footer>
 <script>/*__DATA__*/</script><script>/*__APP__*/</script></body></html>
+
