@@ -3844,9 +3844,23 @@
    ],
    "body_blocks": 7,
    "processed_jobs": 1
+  },
+  {
+   "id": "s-sp20261218",
+   "title": "短视频读评论答疑 道歉与原谅（母亲打骂孩子后道歉，孩子不原谅）",
+   "group": "短视频答疑",
+   "source_kind": "A2",
+   "records": 3,
+   "modules": [
+    "界限",
+    "自我修养",
+    "自我认知"
+   ],
+   "body_blocks": 3,
+   "processed_jobs": 1
   }
  ],
- "records": 13051,
+ "records": 13054,
  "source_relations": 35826,
  "counting": "Structured records, not a count of unique semantic concepts.",
  "original_atoms_retained": 477,
