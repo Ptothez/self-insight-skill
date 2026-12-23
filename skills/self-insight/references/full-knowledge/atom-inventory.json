@@ -1,17 +1,17 @@
 {
   "schema": "self-insight-atom-inventory-v1",
   "unit": "knowledge_atom",
-  "total_atoms": 13512,
+  "total_atoms": 13525,
   "legacy_atoms": 477,
-  "expanded_atoms": 13035,
+  "expanded_atoms": 13048,
   "background_items": 42,
   "types": {
-    "concept": 11174,
+    "concept": 11185,
     "relation": 166,
-    "case": 1960,
-    "anti-pattern": 212
+    "case": 1961,
+    "anti-pattern": 213
   },
-  "relationship_edges": 35862,
+  "relationship_edges": 35997,
   "counting": "Atom entries include concepts, relations, cases and counterexamples; context is excluded. Equivalent ideas in different source contexts are retained, not advertised as unique concepts.",
   "modules": [
     {
@@ -36,9 +36,9 @@
     },
     {
       "name": "内在能力",
-      "atoms": 721,
+      "atoms": 723,
       "types": {
-        "concept": 597,
+        "concept": 599,
         "relation": 13,
         "case": 100,
         "anti-pattern": 11
@@ -46,49 +46,49 @@
     },
     {
       "name": "理解情绪",
-      "atoms": 2318,
+      "atoms": 2321,
       "types": {
-        "concept": 1866,
+        "concept": 1868,
         "relation": 28,
         "case": 391,
-        "anti-pattern": 33
+        "anti-pattern": 34
       }
     },
     {
       "name": "界限",
-      "atoms": 4653,
+      "atoms": 4670,
       "types": {
-        "concept": 3815,
+        "concept": 3830,
         "relation": 28,
-        "case": 716,
-        "anti-pattern": 94
+        "case": 717,
+        "anti-pattern": 95
       }
     },
     {
       "name": "自我修养",
-      "atoms": 1197,
+      "atoms": 1207,
       "types": {
-        "concept": 1030,
+        "concept": 1039,
         "relation": 19,
         "case": 133,
-        "anti-pattern": 15
+        "anti-pattern": 16
       }
     },
     {
       "name": "自我认知",
-      "atoms": 1651,
+      "atoms": 1686,
       "types": {
-        "concept": 1387,
+        "concept": 1418,
         "relation": 24,
-        "case": 230,
-        "anti-pattern": 10
+        "case": 231,
+        "anti-pattern": 13
       }
     },
     {
       "name": "规则与行动",
-      "atoms": 897,
+      "atoms": 899,
       "types": {
-        "concept": 722,
+        "concept": 724,
         "relation": 17,
         "case": 130,
         "anti-pattern": 28
@@ -96,9 +96,9 @@
     },
     {
       "name": "阶段与角色",
-      "atoms": 1349,
+      "atoms": 1353,
       "types": {
-        "concept": 1144,
+        "concept": 1148,
         "relation": 15,
         "case": 176,
         "anti-pattern": 14
